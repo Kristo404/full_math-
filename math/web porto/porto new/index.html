@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portofolio</title>
+<link rel="stylesheet" href="styles.css" />
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lora&family=Montserrat&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav>
+  <div class="logo">Port<span>folio</span></div>
+  <ul>
+    <li><a href="#home" class="nav-link active">Home</a></li>
+    <li><a href="#about" class="nav-link">Tentang</a></li>
+    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+    <li><a href="#skills" class="nav-link">Keahlian</a></li>
+    <li><a href="#contact" class="nav-link">Kontak</a></li>
+  </ul>
+</nav>
+
+<section id="home" class="container">
+  <h1>Halo, Saya <span>Kristo</span></h1>
+  <p>Saya seorang Web Developer yang mengutamakan desain elegan dan pengalaman pengguna yang halus.</p>
+  <button onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Lihat Karya Saya</button>
+</section>
+
+<section id="about" class="container">
+  <h2 class="section-title">Tentang Saya</h2>
+  <p>Saya berpengalaman dalam membangun website modern dengan fokus pada kualitas kode, desain minimalis, dan performa optimal. Saya percaya bahwa kesederhanaan adalah kunci dari keindahan dan fungsionalitas.</p>
+</section>
+
+<section id="portfolio" class="container">
+  <h2 class="section-title">Portfolio</h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-item" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1506765515384-028b60a970df?auto=format&fit=crop&w=400&q=80" alt="Project 1" />
+      <div class="portfolio-info">
+        <h3>Website Perusahaan</h3>
+        <p>Desain profesional dengan fokus pada branding dan user experience.</p>
+      </div>
+    </div>
+    <div class="portfolio-item" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=80" alt="Project 2" />
+      <div class="portfolio-info">
+        <h3>Aplikasi Web Interaktif</h3>
+        <p>Menggunakan teknologi modern untuk pengalaman pengguna yang dinamis.</p>
+      </div>
+    </div>
+    <div class="portfolio-item" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="Project 3" />
+      <div class="portfolio-info">
+        <h3>Landing Page Produk</h3>
+        <p>Landing page dengan konversi tinggi dan desain responsif.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="container">
+  <h2 class="section-title">Keahlian</h2>
+  <div class="skills-list">
+    <div class="skill">
+      <div class="skill-name">
+        <span>HTML5 & CSS3</span>
+        <span>95%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-progress" style="width: 0;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">
+        <span>JavaScript</span>
+        <span>90%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-progress" style="width: 0;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">
+        <span>React.js</span>
+        <span>85%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-progress" style="width: 0;"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="container">
+  <h2 class="section-title">Kontak Saya</h2>
+  <form id="contactForm" novalidate>
+    <input type="text" id="name" name="name" placeholder="Nama Lengkap" required />
+    <input type="email" id="email" name="email" placeholder="Email" required />
+    <textarea id="message" name="message" rows="5" placeholder="Pesan" required></textarea>
+    <button type="submit">Kirim Pesan</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2023 Portfolio. Dibuat oleh Kristo.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="grafik.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>

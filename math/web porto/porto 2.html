@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portofolio Kristo</title>
+<style>
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f9fafb;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ul {
+    list-style: none;
+  }
+
+  /* Navbar */
+  nav {
+    position: sticky;
+    top: 0;
+    background: #0f172a;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgb(15 23 42 / 0.3);
+  }
+  nav .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #f97316;
+  }
+  nav ul {
+    display: flex;
+    gap: 2rem;
+  }
+  nav ul li a {
+    color: #cbd5e1;
+    font-weight: 500;
+    padding: 0.25rem 0;
+    position: relative;
+  }
+  nav ul li a.active,
+  nav ul li a:hover {
+    color: #f97316;
+  }
+  nav ul li a.active::after,
+  nav ul li a:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #f97316;
+    border-radius: 2px;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  /* Hero */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 4rem;
+  }
+  #home h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  #home h1 span {
+    color: #f97316;
+  }
+  #home p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    color: #475569;
+  }
+  #home .btn-primary {
+    background: #f97316;
+    color: white;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    width: fit-content;
+  }
+  #home .btn-primary:hover {
+    background: #ea580c;
+  }
+
+  /* About */
+  #about {
+    padding: 6rem 0 4rem;
+  }
+  #about h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  #about p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #475569;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  /* Portfolio */
+  #portfolio {
+    padding: 6rem 0 4rem;
+    background: white;
+  }
+  #portfolio h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .filter-buttons {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .filter-buttons button {
+    background: #e2e8f0;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    margin: 0 0.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .filter-buttons button.active,
+  .filter-buttons button:hover {
+    background: #f97316;
+    color: white;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 1.5rem;
+  }
+  .portfolio-item {
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  .portfolio-item:hover {
+    transform: translateY(-8px);
+  }
+  .portfolio-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .portfolio-info {
+    padding: 1rem;
+  }
+  .portfolio-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #0f172a;
+  }
+  .portfolio-info p {
+    font-size: 0.95rem;
+    color: #475569;
+  }
+
+  /* Skills */
+  #skills {
+    padding: 6rem 0 4rem;
+  }
+  #skills h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .skills-list {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .skill {
+    margin-bottom: 1.5rem;
+  }
+  .skill-name {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+  .skill-bar {
+    background: #e2e8f0;
+    border-radius: 20px;
+    height: 14px;
+    overflow: hidden;
+  }
+  .skill-progress {
+    height: 100%;
+    background: #f97316;
+    width: 0;
+    border-radius: 20px;
+    transition: width 1.2s ease;
+  }
+
+  /* Contact */
+  #contact {
+    padding: 6rem 0 4rem;
+    background: white;
+  }
+  #contact h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  input, textarea {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: #f97316;
+  }
+  button[type="submit"] {
+    background: #f97316;
+    color: white;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button[type="submit"]:hover {
+    background: #ea580c;
+  }
+
+  /* Footer */
+  footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #home h1 {
+      font-size: 2.5rem;
+    }
+    nav ul {
+      gap: 1rem;
+    }
+  }
+  @media (max-width: 480px) {
+    #home h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Port<span style="color:#f97316;">folio</span></div>
+  <ul>
+    <li><a href="#home" class="nav-link active">Home</a></li>
+    <li><a href="#about" class="nav-link">Tentang</a></li>
+    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+    <li><a href="#skills" class="nav-link">Keahlian</a></li>
+    <li><a href="#contact" class="nav-link">Kontak</a></li>
+  </ul>
+</nav>
+
+<section id="home" class="container">
+  <h1>Halo, Saya <span>Nama Anda</span></h1>
+  <p>Saya seorang Web Developer yang bersemangat menciptakan website modern, bersih, dan responsif.</p>
+  <button class="btn-primary" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Lihat Karya Saya</button>
+</section>
+
+<section id="about" class="container">
+  <h2>Tentang Saya</h2>
+  <p>Saya memiliki pengalaman dalam pengembangan web front-end dan back-end, dengan fokus pada kualitas kode dan desain yang user-friendly. Saya selalu berusaha belajar teknologi terbaru untuk memberikan hasil terbaik bagi klien dan proyek saya.</p>
+</section>
+
+<section id="portfolio" class="container">
+  <h2>Portfolio</h2>
+  <div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="html">HTML</button>
+    <button class="filter-btn" data-filter="css">CSS</button>
+    <button class="filter-btn" data-filter="js">JavaScript</button>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item" data-category="html">
+      <img src="https://via.placeholder.com/400x180?text=HTML+Project" alt="Project HTML" />
+      <div class="portfolio-info">
+        <h3>Website Statis</h3>
+        <p>Website statis menggunakan HTML5 dan struktur semantik.</p>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="css">
+      <img src="https://via.placeholder.com/400x180?text=CSS+Project" alt="Project CSS" />
+      <div class="portfolio-info">
+        <h3>Desain Responsif</h3>
+        <p>Website dengan desain responsif dan animasi CSS modern.</p>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="js">
+      <img src="https://via.placeholder.com/400x180?text=JS+Project" alt="Project JS" />
+      <div class="portfolio-info">
+        <h3>Aplikasi Interaktif</h3>
+        <p>Aplikasi web interaktif menggunakan JavaScript murni.</p>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="html">
+      <img src="https://via.placeholder.com/400x180?text=HTML+Project+2" alt="Project HTML 2" />
+      <div class="portfolio-info">
+        <h3>Landing Page</h3>
+        <p>Landing page dengan struktur HTML yang bersih dan SEO friendly.</p>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="css">
+      <img src="https://via.placeholder.com/400x180?text=CSS+Project+2" alt="Project CSS 2" />
+      <div class="portfolio-info">
+        <h3>UI Modern</h3>
+        <p>Desain UI modern dengan CSS Grid dan Flexbox.</p>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="js">
+      <img src="https://via.placeholder.com/400x180?text=JS+Project+2" alt="Project JS 2" />
+      <div class="portfolio-info">
+        <h3>SPA Sederhana</h3>
+        <p>Single Page Application sederhana dengan JavaScript vanilla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="container">
+  <h2>Keahlian</h2>
+  <div class="skills-list">
+    <div class="skill">
+      <div class="skill-name">
+        <span>HTML5</span>
+        <span>95%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-progress" style="width: 0;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">
+        <span>CSS3</span>
+        <span>90%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-progress" style="width: 0;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">
+        <span>JavaScript</span>
+        <span>85%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-progress" style="width: 0;"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">
+        <span>React.js</span>
+        <span>75%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-progress" style="width: 0;"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="container">
+  <h2>Kontak Saya</h2>
+  <form id="contactForm" novalidate>
+    <input type="text" id="name" placeholder="Nama Lengkap" required />
+    <input type="email" id="email" placeholder="Email" required />
+    <textarea id="message" rows="5" placeholder="Pesan" required></textarea>
+    <button type="submit">Kirim Pesan</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2023 Portfolio. Dibuat oleh Nama Anda.</p>
+</footer>
+
+<script>
+  // Highlight nav link on scroll
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('nav ul li a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 80;
+      if (pageYOffset >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Portfolio filter
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      portfolioItems.forEach(item => {
+        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Animate skill bars on scroll
+  const skillProgressBars = document.querySelectorAll('.skill-progress');
+  const skillsSection = document.getElementById('skills');
+  let skillsAnimated = false;
+
+  function animateSkills() {
+    if (!skillsAnimated && window.scrollY + window.innerHeight > skillsSection.offsetTop + 100) {
+      skillProgressBars.forEach((bar, i) => {
+        const widths = ['95%', '90%', '85%', '75%'];
+        bar.style.width = widths[i];
+      });
+      skillsAnimated = true;
+    }
+  }
+  window.addEventListener('scroll', animateSkills);
+
+  // Contact form validation and submission
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = contactForm.name.value.trim();
+    const email = contactForm.email.value.trim();
+    const message = contactForm.message.value.trim();
+
+    if (!name || !email || !message) {
+      alert('Mohon isi semua bidang dengan benar.');
+      return;
+    }
+    // Simple email validation
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(email)) {
+      alert('Mohon masukkan email yang valid.');
+      return;
+    }
+    alert('Terima kasih! Pesan Anda telah dikirim.');
+    contactForm.reset();
+  });
+</script>
+
+</body>
+</html>
