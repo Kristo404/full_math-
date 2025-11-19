@@ -1,0 +1,13 @@
+restart;
+f := x -> x^2 - 2;
+a := 1.0;
+b := 2.0;
+tol := 0.0001;
+n_max := 100;
+counter := 0;
+while abs(b - a) > tol and counter < n_max do
+    c := (a + b)/2;
+    if f(a)*f(c) < 0 then b := c else a := c end if;
+    counter := counter + 1;
+end do;
+printf("Akar: %.6f\nIterasi: %d\n", c, counter);
